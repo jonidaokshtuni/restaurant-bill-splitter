@@ -1,0 +1,41 @@
+{
+  "people": ["Ana", "Luis", "Marta", "Pablo", "Sara"],
+  "paidBy": "Ana",
+  "discountScope": "table",
+  "discountPerson": "Ana",
+  "taxCents": 889,
+  "taxIncluded": true,
+  "items": [
+    {
+      "name": "Menú del día",
+      "totalCents": 4050,
+      "participants": ["Ana", "Luis", "Marta"]
+    },
+    {
+      "name": "Paella marisco",
+      "totalCents": 3200,
+      "participants": ["Pablo", "Sara"]
+    },
+    {
+      "name": "Rioja crianza",
+      "totalCents": 2200,
+      "participants": ["Ana", "Luis", "Pablo", "Sara"]
+    },
+    {
+      "name": "Agua mineral",
+      "totalCents": 440,
+      "participants": ["Marta", "Sara"]
+    },
+    {
+      "name": "Tarta de queso",
+      "totalCents": 650,
+      "participants": ["Ana", "Marta", "Pablo", "Sara"]
+    },
+    {
+      "name": "Café solo",
+      "totalCents": 320,
+      "participants": ["Ana", "Pablo"]
+    }
+  ],
+  "discountPercent": 10
+}

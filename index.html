@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f5f1" />
+    <title>Tab Split — Restaurant bill splitter</title>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Tab Split home">
+          <span class="brand-mark" aria-hidden="true">T</span>
+          <span>tab split</span>
+        </a>
+        <span class="topbar-note">A fair ending to a good meal</span>
+      </header>
+
+      <main>
+        <section class="intro">
+          <p class="eyebrow">DINNER, SETTLED</p>
+          <h1>One table.<br /><span>Clear shares.</span></h1>
+          <p class="intro-copy">
+            Add the receipt and chat. Review who shared each item, then see exactly
+            what everyone owes.
+          </p>
+        </section>
+
+        <section class="source-grid" aria-label="Receipt and group chat">
+          <article class="panel source-panel">
+            <div class="section-heading">
+              <span class="step-number">01</span>
+              <div>
+                <h2>The receipt</h2>
+                <p>Line items, discount, and tax are read from this text.</p>
+              </div>
+            </div>
+            <label class="sr-only" for="receipt-text">Receipt text</label>
+            <textarea id="receipt-text" spellcheck="false"></textarea>
+          </article>
+
+          <article class="panel source-panel">
+            <div class="section-heading">
+              <span class="step-number">02</span>
+              <div>
+                <h2>The group chat</h2>
+                <p>Order mentions suggest shares; review or edit them before settling.</p>
+              </div>
+            </div>
+            <label class="sr-only" for="chat-text">Group chat text</label>
+            <textarea id="chat-text" spellcheck="false"></textarea>
+          </article>
+        </section>
+
+        <div class="action-row">
+          <button id="parse-button" class="button button-dark" type="button">Read receipt &amp; orders</button>
+          <p id="input-message" class="message" role="status"></p>
+        </div>
+
+        <section class="panel controls-panel" aria-labelledby="settings-title">
+          <div class="section-heading">
+            <span class="step-number">03</span>
+            <div>
+              <h2 id="settings-title">Confirm the details</h2>
+              <p>Discount and tax are taken from the receipt; tip is optional.</p>
+            </div>
+          </div>
+          <div class="control-grid">
+            <label class="control">
+              <span>Paid by</span>
+              <select id="payer-select"></select>
+            </label>
+            <label class="control">
+              <span>Receipt discount</span>
+              <span class="input-with-unit">
+                <span>€</span>
+                <input id="discount-input" type="number" min="0" step="0.01" inputmode="decimal" />
+              </span>
+            </label>
+            <label class="control">
+              <span>Tax shown on receipt</span>
+              <span class="input-with-unit">
+                <span>€</span>
+                <input id="tax-input" type="number" min="0" step="0.01" inputmode="decimal" />
+              </span>
+            </label>
+            <label class="control">
+              <span>Tip</span>
+              <span class="input-with-unit">
+                <input id="tip-input" type="number" min="0" max="100" step="0.1" value="0" inputmode="decimal" />
+                <span>%</span>
+              </span>
+            </label>
+          </div>
+          <div id="loyalty-controls" class="control-grid loyalty-controls" hidden>
+            <label class="control">
+              <span>Loyalty-card holder</span>
+              <select id="cardholder-select"></select>
+            </label>
+            <label class="control">
+              <span>Discount applies to</span>
+              <select id="discount-scope">
+                <option value="">Choose who benefits</option>
+                <option value="table">Whole table</option>
+                <option value="cardholder">Cardholder's items only</option>
+              </select>
+            </label>
+            <label class="control">
+              <span>Loyalty discount rate</span>
+              <span class="input-with-unit">
+                <input id="loyalty-percent" type="number" min="0" max="100" step="0.01" inputmode="decimal" />
+                <span>%</span>
+              </span>
+            </label>
+          </div>
+          <p id="loyalty-note" class="loyalty-note" hidden></p>
+          <label class="check-control">
+            <input id="tax-included" type="checkbox" />
+            <span>Tax is already included in the receipt total</span>
+          </label>
+        </section>
+
+        <section class="panel items-panel" aria-labelledby="items-title">
+          <div class="section-heading">
+            <span class="step-number">04</span>
+            <div>
+              <h2 id="items-title">Who shared what?</h2>
+              <p>Select everyone who shared each item. Selected people split it equally.</p>
+            </div>
+          </div>
+          <div id="chat-warnings" class="warning-list"></div>
+          <div id="items-list" class="items-list"></div>
+        </section>
+
+        <section class="settlement-section" aria-labelledby="settlement-title">
+          <div class="settlement-heading">
+            <div>
+              <p class="eyebrow">THE SETTLEMENT</p>
+              <h2 id="settlement-title">Everyone's share</h2>
+            </div>
+            <div class="grand-total">
+              <span>Total to settle</span>
+              <strong id="grand-total">—</strong>
+            </div>
+          </div>
+          <div id="calculation-message" class="calculation-message" role="status"></div>
+          <div id="settlement-list" class="settlement-list"></div>
+          <div class="totals-footer">
+            <span>Receipt total <strong id="receipt-total">—</strong></span>
+            <span>Allocated <strong id="allocated-total">—</strong></span>
+            <strong id="balance-status" class="balance-status"></strong>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span>Made for friends who want to stay friends.</span>
+        <span>Review every share before settling.</span>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
